@@ -592,6 +592,45 @@ img,svg{display:block}
   .sq-item{padding:12px 48px 12px 12px}
 }
 
+
+/* ===== 习作指导《这儿真美》点读模块 ===== */
+.zg-root{padding:2px 2px 92px}
+.zg-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.zg-btn{min-width:86px;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:14px;font-weight:700;cursor:pointer}
+.zg-btn:active{background:var(--surface3)}
+.zg-btn:disabled{opacity:.35;cursor:default}
+.zg-idx{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.zg-stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;box-shadow:var(--shadow-sm)}
+.zg-cover{padding:26px 6px 14px;text-align:center}
+.zg-ct{font-size:25px;font-weight:800;letter-spacing:1px;line-height:1.55}
+.zg-cs{margin-top:16px;font-size:14px;color:var(--ink2);line-height:1.9}
+.zg-cd{margin-top:18px;font-size:12.5px;color:var(--muted)}
+.zg-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.zg-h{font-size:19px;font-weight:800;line-height:1.5}
+.zg-tag{font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:2px 9px;border-radius:var(--pill)}
+.zg-lead{font-size:15.5px;line-height:1.95;color:var(--ink2);background:var(--surface2);border-radius:var(--r-sm);padding:11px 13px;margin-bottom:12px}
+.zg-step{display:flex;gap:10px;margin-bottom:14px}
+.zg-step:last-child{margin-bottom:0}
+.zg-no{flex:0 0 32px;height:32px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.zg-sb{flex:1;min-width:0}
+.zg-sh{font-size:16px;font-weight:800;margin-bottom:3px}
+.zg-sd{font-size:15.5px;line-height:1.9;color:var(--ink2)}
+.zg-ex{margin-top:7px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 var(--r-xs) var(--r-xs) 0;padding:9px 11px;font-size:15px;line-height:1.9}
+.zg-exk{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--accent);border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:1px}
+.zg-p{font-size:16.5px;line-height:2;margin:0 0 11px;text-indent:2em}
+.zg-p:last-child{margin-bottom:0}
+.zg-note{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:right;line-height:1.8}
+.zg-li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.zg-li:last-child{border-bottom:0}
+.zg-ln{flex:0 0 24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.zg-lt{flex:1;min-width:0;font-size:16px;line-height:1.95}
+.zg-tail{margin-top:12px;font-size:15px;line-height:1.95;color:var(--ink2);border-top:1px solid var(--line);padding-top:11px}
+.zg-foot{display:flex;align-items:center;gap:10px;margin-top:14px}
+.zg-play{flex:1;height:46px;border:0;border-radius:23px;background:var(--brand);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.zg-play:active{background:var(--brand-ink)}
+.zg-stop{width:92px;height:46px;border:1px solid var(--line);border-radius:23px;background:var(--surface);color:var(--ink2);font-size:15px;font-weight:700;cursor:pointer}
+.zg-hint{margin-top:9px;font-size:12.5px;color:var(--muted);text-align:center}
+
 </style>
 </head>
 <body>
@@ -3563,7 +3602,8 @@ function renderSideToc(name){
       {t:'词语听写', fn:openTingxie},
       {t:'单元闯关', fn:openUnitQuiz},
       {t:'课课贴',   fn:openKkt},
-      {t:'课外阅读', fn:openExtraRead}
+      {t:'课外阅读', fn:openExtraRead},
+      {t:'习作指导', fn:openWritingGuide}
     ];
   } else if(name === 'math'){
     items = [
@@ -3956,7 +3996,7 @@ var LS_READ = { rate:0.95, bsd:4, pit:5, gap:280,
   gapSemi:300,    /* 分号：中停 */
   gapStop:500,    /* 句号/问号/叹号：句末长停，换气 */
   gapPara:680 };  /* 段落之间 */
-function lsClearReading(){ $all('#lsReader .reading').forEach(function(x){x.classList.remove('reading');}); }
+function lsClearReading(){ $all('#lsReader .reading, #zgStage .reading').forEach(function(x){x.classList.remove('reading');}); }
 /* 将段落按 ，。！？；、 切分为短句（遇到逗号即视为一句），保留句末标点 */
 function lsClauseList(text){
   const parts=(text||'').split(/([，。！？；、])/);
@@ -4559,6 +4599,7 @@ function renderChinese(){
     {ico:'📊',t:'单元闯关',s:'挖空·字音·词义 综合',bg:'var(--brand-soft)',fg:'#8B5CF6',fn:openUnitQuiz},
     {ico:'📒',t:'课课贴',s:'生字·认读·自测·复习',bg:'var(--success-soft)',fg:'#1FB874',fn:openKkt},
     {ico:'📚',t:'课外阅读',s:'绘本导读·课外短文',bg:'var(--accent-soft)',fg:'#FF8A3D',fn:openExtraRead},
+    {ico:'✍️',t:'习作指导',s:'这儿真美·课件点读',bg:'var(--brand-soft)',fg:'#8B5CF6',fn:openWritingGuide},
   ];
   // 推荐学习路径：done 由「今天是否真的练过」决定，并可直接点击跳进模块
   const path = [
@@ -7375,6 +7416,118 @@ const EXTRA_READ = {
    ]}
 ]
 };
+
+/* ============ 习作指导《这儿真美》（语文 · 第六单元习作课件）============
+   来源：老师课件《这儿真美》习作指导.pptx（原 9 页；第 2 页是课堂表扬名单，不收录）
+   点读：每句一个 .ls-clause，点哪句读哪句；「读这一页」按顺序读并逐句高亮。 */
+var ZW_DATA = [{"kind": "cover", "title": "《这儿真美》习作指导", "sub": "点任意一句，就读那一句。右下角可以调整语速和声音。"}, {"kind": "struct", "title": "结构：总—分—总", "lead": "一句话：一篇有中心句，一段有关键句，有序写景物。", "steps": [{"no": "01", "t": "开头", "d": "写全文中心句，告诉读者这是哪里，整体特点。", "ex": "沙井定岗湖公园，是一处风景如画、充满欢乐的好地方！"}, {"no": "02", "t": "中间", "d": "一处景物写一段。每一段第一句是关键句，后面围绕它写细节。", "ex": "湖边的大树长得格外茂盛。大树葱葱茏茏，密密层层的枝叶撑开一把把绿色的大伞，把阳光遮得严严实实，给路过的人们带来清凉。树下柔软的草坪点缀着五颜六色的小花，充满生机。"}, {"no": "03", "t": "结尾", "d": "写下你的感受，表达喜爱、赞美。", "ex": "定岗湖公园既有秀丽的景色，又满是欢声笑语。我真喜欢这里！"}]}, {"kind": "essay", "title": "美丽的定岗湖公园", "tag": "范文", "paras": ["沙井定岗湖公园，是一处风景如画、充满欢乐的好地方！", "一走进公园，最先映入眼帘的是那一汪湖水。湖水清澈见底，平静极了，就像一面平滑的大镜子，倒映着蓝天白云。", "湖边长着高大的树木。那些大树葱葱茏茏，密密层层的枝叶交织在一起。它们就像一把把撑开的绿色大伞，把阳光遮得严严实实。夏天走在树下，感觉特别凉爽。", "穿过树林，是一大片草坪。绿油油的草地上，铺满了一条条彩色的滑道。草坪上可热闹了！有的人在玩滑溜溜的滑道，有的人在草坪上铺着垫子野餐，大家脸上都洋溢着快乐的笑容。", "公园里最受小朋友欢迎的，要数沙池了。许多小孩在这里玩耍，有的在专心致志地堆金灿灿的沙堡，有的在开心地玩沙子，还有的在排队玩滑滑梯。这里简直就是孩子们的欢乐海洋。", "定岗湖公园有静美的湖水，有茂盛的大树，还有热闹的草坪和沙池。这个地方给我带来了许多快乐，让我流连忘返。我真喜欢这儿，这儿真美！"]}, {"kind": "essay", "title": "果园真美", "tag": "范文", "paras": ["秋天的果园真美呀！它像一个彩色的宝库，装满香甜的果实和丰收的喜悦。", "走进果园，第一眼就看到红彤彤的苹果。它们挂在树枝上，像一个个害羞的小脸蛋，有的躲在树叶后面，好像在捉迷藏；有的大大方方露出来，迎着阳光微笑。", "不远处的葡萄架热闹极了。一串串紫莹莹的葡萄趴在架子上，像一颗颗晶莹剔透的紫宝石，圆滚滚、沉甸甸的，凑近一闻，淡淡的果香扑面而来。", "枝头上的橙子十分可爱。黄澄澄的橙子圆圆的，像一个个小皮球，藏在绿叶之间。风一吹，果子轻轻摇晃，好像在招呼我们快来品尝。", "柿子树更是亮眼。红红的柿子高高挂在枝头，像一盏盏小巧的红灯笼，把果园装点得五彩缤纷。", "果园里果香扑鼻，到处都是丰收的气息。我爱这美丽又香甜的果园！"], "note": "根据陈乃俊同学的观察表修改而成。"}, {"kind": "essay", "title": "西双版纳的雨林", "tag": "范文", "paras": ["云南西双版纳的热带雨林，真是一个美丽迷人的地方。", "走进雨林，最引人注目的是高大的古树。粗壮的枝干向四面伸开，长长的藤蔓从树上垂下来，像老爷爷垂下的长胡须。整座密林郁郁葱葱，处处藏着新奇的发现，让人越看越觉得神秘。", "林间的草地上，孔雀优雅地踱步。它展开五彩的尾屏，屏上的花纹像一颗颗闪亮的宝石，漂亮又灵动。扇形的尾羽像洒满星光的锦缎，绚丽夺目，美丽极了！", "成片的芭蕉林满眼都是清新的绿色。一片片芭蕉叶又宽又大，像一把把碧绿的大扇子；风儿吹过，叶子沙沙作响，像在唱起欢快的歌。坐在林中，凉丝丝的，特别舒服。", "潺潺的小溪从林间流过。溪水清亮见底，水草油油地在水里招摇。清澈的溪水叮咚叮咚向前流淌，撞在石头上，溅起一串串亮晶晶的小水花。听着清脆悦耳的水声，我感到清凉自在。", "西双版纳的雨林如诗如画，处处都充满生机，我深深沉醉在这美景之中！"], "origt": "课件这一页的标题原写作「果园真美」，正文却是西双版纳的雨林，这里按内容改了标题。", "note": "根据黄星瑞同学的观察表修改而成。"}, {"kind": "list", "title": "题目有几种不同写法", "items": ["（哪里）真美，比如：果园真美", "美丽的（哪里），比如：美丽的定岗湖公园", "这儿真美", "加其他修饰语，比如：风景如画的莲花山公园、美不胜收的维多利亚港、我们的校园真美……"], "tail": "写完题目可以构思开头，开头要能点名地点和景物总体特点。"}, {"kind": "list", "title": "开头示例", "lead": "看以下示例，把地点改一改，特点改一改，模仿着写。", "items": ["秋天的果园是一个充满欢声笑语的丰收乐园。微风吹过，空气中都弥漫着甜蜜的气息，让人一走进这里，就忍不住沉醉其中。", "我家附近的中心公园是一个风景优美、充满欢乐的好地方。无论什么时候来到这里，那份轻松和快乐总能瞬间赶走所有的烦恼。", "我们的校园是一座美丽的大花园，也是我们快乐学习的天地。这里的每一个角落都充满着生机与希望，陪伴着我们一天天茁壮成长。", "西双版纳是一个神奇而迷人的绿色世界。这里的一切都仿佛充满了魔法，让人忍不住想要走进这片茂密的丛林里去探寻秘密。", "新疆是一片辽阔壮美、色彩斑斓的美丽土地。它的美大气磅礴，看一眼就足以让人惊叹不已，深深地印在脑海里。"]}, {"kind": "list", "title": "段落关键句", "lead": "写完开头之后，后面的每一段话都要有关键句，不要把观察表的内容直接抄上去，要在每一处景物描写的那一段开头加一个关键句。比如：", "items": ["走进公园，一眼就看见……", "穿过树林，……展现在我的眼前。", "这里的……也很美。", "不远处的……美丽极了！", "湖边有一片高大的树/有一片绿油油的草地。", "最引人入胜的就是那个美丽的小湖了。"]}];
+
+var ZG = { i:0 };
+
+function zgEsc(s){
+  return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+}
+/* 朗读清洗：省略号/斜杠换成停顿、括号占位词换口语，避免机读成「括号哪里」 */
+function zgSay(s){
+  return String(s||'')
+    .replace(/……/g,'，').replace(/…/g,'，')
+    .replace(/\//g,'，')
+    .replace(/（哪里）/g,'某个地方')
+    .replace(/[✅•·]+/g,'')
+    .replace(/^[，。、；\s]+/,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function zgClauseHtml(text){
+  var parts = lsClauseList(String(text==null?'':text));
+  var h = '';
+  for(var i=0;i<parts.length;i++){
+    h += '<span class="ls-clause" data-t="'+zgEsc(zgSay(parts[i]))+'">'+zgEsc(parts[i])+'</span>';
+  }
+  return h;
+}
+function zgPageHtml(pg){
+  var h = '';
+  if(pg.kind==='cover'){
+    return '<div class="zg-cover">'+
+      '<div class="zg-ct">'+zgClauseHtml(pg.title)+'</div>'+
+      '<div class="zg-cs">'+zgClauseHtml(pg.sub)+'</div>'+
+      '<div class="zg-cd">共 '+ZW_DATA.length+' 页：结构 → 范文 → 题目 → 开头 → 关键句</div>'+
+    '</div>';
+  }
+  h += '<div class="zg-hd"><div class="zg-h">'+zgClauseHtml(pg.title)+'</div>'+
+       (pg.tag?'<span class="zg-tag">'+zgEsc(pg.tag)+'</span>':'')+'</div>';
+  if(pg.lead) h += '<div class="zg-lead">'+zgClauseHtml(pg.lead)+'</div>';
+  if(pg.kind==='struct'){
+    (pg.steps||[]).forEach(function(s){
+      h += '<div class="zg-step"><div class="zg-no">'+zgEsc(s.no)+'</div><div class="zg-sb">'+
+             '<div class="zg-sh">'+zgClauseHtml(s.t)+'</div>'+
+             '<div class="zg-sd">'+zgClauseHtml(s.d)+'</div>'+
+             '<div class="zg-ex"><span class="zg-exk">例</span>'+zgClauseHtml(s.ex)+'</div>'+
+           '</div></div>';
+    });
+  } else if(pg.kind==='essay'){
+    h += '<div class="zg-essay">';
+    (pg.paras||[]).forEach(function(p){ h += '<p class="zg-p">'+zgClauseHtml(p)+'</p>'; });
+    h += '</div>';
+    if(pg.origt) h += '<div class="zg-note">'+zgClauseHtml(pg.origt)+'</div>';
+    if(pg.note)  h += '<div class="zg-note">'+zgClauseHtml(pg.note)+'</div>';
+  } else if(pg.kind==='list'){
+    (pg.items||[]).forEach(function(it,i){
+      h += '<div class="zg-li"><div class="zg-ln">'+(i+1)+'</div><div class="zg-lt">'+zgClauseHtml(it)+'</div></div>';
+    });
+  }
+  if(pg.tail) h += '<div class="zg-tail">'+zgClauseHtml(pg.tail)+'</div>';
+  return h;
+}
+function zgRender(){
+  var root = document.getElementById('zgRoot'); if(!root) return;
+  var total = ZW_DATA.length;
+  var pg = ZW_DATA[ZG.i] || ZW_DATA[0];
+  root.innerHTML =
+    '<div class="zg-bar">'+
+      '<button class="zg-btn" id="zgPrev"'+(ZG.i<=0?' disabled':'')+'>‹ 上一页</button>'+
+      '<div class="zg-idx">第 '+(ZG.i+1)+' / '+total+' 页</div>'+
+      '<button class="zg-btn" id="zgNext"'+(ZG.i>=total-1?' disabled':'')+'>下一页 ›</button>'+
+    '</div>'+
+    '<div class="zg-stage" id="zgStage">'+zgPageHtml(pg)+'</div>'+
+    '<div class="zg-foot">'+
+      '<button class="zg-play" id="zgPlay">▶ 读这一页</button>'+
+      '<button class="zg-stop" id="zgStop">■ 停止</button>'+
+    '</div>'+
+    '<div class="zg-hint">点任意一句，只听那一句</div>';
+  zgBind();
+}
+function zgBind(){
+  var prev=document.getElementById('zgPrev'), next=document.getElementById('zgNext');
+  if(prev) prev.onclick=function(){ if(ZG.i>0){ zgStopQuiet(); ZG.i--; zgRender(); } };
+  if(next) next.onclick=function(){ if(ZG.i<ZW_DATA.length-1){ zgStopQuiet(); ZG.i++; zgRender(); } };
+  var play=document.getElementById('zgPlay'); if(play) play.onclick=zgPlayPage;
+  var stop=document.getElementById('zgStop'); if(stop) stop.onclick=function(){ lsStopAll(); };
+  $all('#zgStage .ls-clause').forEach(function(c){
+    c.onclick=function(e){ e.stopPropagation(); lsSpeakClauseOne(c); };
+  });
+}
+/* 读这一页：按 DOM 顺序逐句朗读并高亮（lsSpeakSeq 内部的 lsClearReading 已覆盖 #zgStage） */
+function zgPlayPage(){
+  var els = $all('#zgStage .ls-clause');
+  if(!els.length) return;
+  var arr = els.map(function(e){ return (e.dataset && e.dataset.t) || e.textContent || ''; });
+  lsSpeakSeq(arr, els);
+}
+function zgStopQuiet(){
+  ++_readToken;
+  try{ lsStopSpeech(); }catch(e){}
+  try{ lsClearReading(); }catch(e){}
+}
+function openWritingGuide(){
+  if(typeof bumpAct==='function') bumpAct('writing');
+  ZG.i = 0;
+  openOverlay('习作指导 · 这儿真美', '<div class="zg-root" id="zgRoot"></div>');
+  zgRender();
+  OV_LEAVE_HOOK = function(){ zgStopQuiet(); };
+}
+
 function openExtraRead(){
   bumpAct('extra');
   const list = EXTRA_READ['课外阅读'] || [];
