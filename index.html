@@ -3600,7 +3600,10 @@ function baiduSpeak(text, opt, retry){
     _lsAudio=a;
     a.onended=function(){ if(_lsAudio===a)_lsAudio=null; _ttsCloudDead=false; if(onend)onend(); };
     a.onerror=fail;
-    a.play().then(function(){ _ttsCloudDead=false; }, fail);
+    /* 旧内核（X5 等）的 play() 可能不返回 Promise，直接 .then 会抛 TypeError → 必须判空 */
+    var pr = a.play();
+    if(pr && pr.then) pr.then(function(){ _ttsCloudDead=false; }, fail);
+    else if(pr && pr.catch) pr.catch(fail);
     return a;   // 交给调用方做 currentTime 轮询兜底（部分内核不触发 ended）
   }catch(e){ fail(); }
   return null;
