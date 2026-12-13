@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3361,6 +3362,18 @@ var RS = {
 var RS_MALE_NAME = /male|男|Yunxi|Yunyang|Yunjian|Yunye|Yunfeng|Kangkang|Liang|WanLung/i;
 var RS_FEMALE_NAME = /female|女|Xiaoxiao|Xiaoyi|Xiaohan|Xiaomo|Huihui|Tingting|Yaoyao|Meijia|Google/i;
 /* 按当前音色挑本机中文语音；挑不到返回 null（该性别本机没有 → 自动落到百度通道，不会走错音色） */
+/* 云端音频是否已确认不可用：为 true 时放宽音色要求（宁可音色不符，也不整句无声） */
+var _ttsCloudDead = false;
+/* 不管性别，取本机第一个中文语音 —— 仅在云端不可用时作为最后手段 */
+function rsPickAnyVoice(){
+  try{
+    if(!window.speechSynthesis) return null;
+    var vs = (window.speechSynthesis.getVoices()||[]).filter(function(v){
+      return /zh|Chinese|中文/i.test((v.lang||'')+' '+(v.name||''));
+    });
+    return vs.length ? vs[0] : null;
+  }catch(e){ return null; }
+}
 function rsPickVoice(){
   try{
     if(!window.speechSynthesis) return null;
@@ -3419,7 +3432,11 @@ function rsBind(){
 }
 function _hasZhVoice(){
   if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return null;
-  return rsPickVoice();   /* 交回阅读设置按「男声/女声」挑；挑不到返回 null → speak() 自动走百度 */
+  var v = rsPickVoice();
+  if(v) return v;
+  /* 云端音频也拿不到时放宽到「任意中文语音」—— 音色不符总好过整句没声音 */
+  if(_ttsCloudDead) return rsPickAnyVoice();
+  return null;   /* 平时仍严格按性别：不匹配就走云端，保证「选男声不会读出女声」 */
 }
 /* 设备语音可用性记忆：设备语音「连续失败 2 次」才判定不可靠，本次会话后续朗读直接走百度音频。
    只失败 1 次不拉黑 —— 首次朗读时语音引擎冷启动偏慢属正常现象，一票否决会把好设备误判成坏设备。 */
@@ -3571,15 +3588,19 @@ function baiduSpeak(text, opt, retry){
     }
     // 连在线音频都不可用 → 通知调用方恢复设备语音，下一句重试，绝不把设备永久判死导致全程无声
     if(opt.onfail){ try{ opt.onfail(); }catch(e){} }
+    _ttsCloudDead = true;   /* 云端彻底不可用 → 后续放宽音色，改用本机语音 */
     ttsWarn(); if(onend)onend();
   }
   try{
     const a = new Audio(url);
+      /* ★ 百度 gettts 有 Referer 白名单：带本站域名请求会返回空响应，必须让请求不带 Referer */
+      try{ a.referrerPolicy = 'no-referrer'; }catch(e){}
+
     if(_lsAudio){try{_lsAudio.pause();}catch(e){}}
     _lsAudio=a;
-    a.onended=function(){ if(_lsAudio===a)_lsAudio=null; if(onend)onend(); };
+    a.onended=function(){ if(_lsAudio===a)_lsAudio=null; _ttsCloudDead=false; if(onend)onend(); };
     a.onerror=fail;
-    a.play().catch(fail);
+    a.play().then(function(){ _ttsCloudDead=false; }, fail);
     return a;   // 交给调用方做 currentTime 轮询兜底（部分内核不触发 ended）
   }catch(e){ fail(); }
   return null;
