@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
 <title>三年级上册科学 · 知识点与考点自测</title>
 <style>
@@ -1445,6 +1446,19 @@ function rsBind(){
   rsSync();
 }
 
+/* 云端音频是否已确认不可用：为 true 时放宽音色要求（宁可音色不符，也不整句无声） */
+var _ttsCloudDead = false;
+/* 不管性别，取本机第一个中文语音 —— 仅在云端不可用时作为最后手段 */
+function rsPickAnyVoice(){
+  try{
+    if(!window.speechSynthesis) return null;
+    var vs = (window.speechSynthesis.getVoices()||[]).filter(function(v){
+      return /zh|Chinese|中文/i.test((v.lang||'')+' '+(v.name||''));
+    });
+    return vs.length ? vs[0] : null;
+  }catch(e){ return null; }
+}
+
 const TTS = {
   enabled: false,
   voice: null,
@@ -1466,7 +1480,11 @@ const TTS = {
   _warnTs: 0,
   _zhVoice(){
     if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return null;
-    return rsPickVoice();   /* 按「男声/女声」挑；挑不到返回 null → 自动走百度 */
+    var v = rsPickVoice();
+    if(v) return v;
+    /* 云端音频不可用 → 放宽到任意中文语音，保证有声音 */
+    if(_ttsCloudDead) return rsPickAnyVoice();
+    return null;   /* 平时严格按性别，避免「选男声读出女声」 */
   },
   /* 百度音频兜底：设备无中文语音 / 合成失败 / 静默无声时使用（与语文板块同一条通道）
      maxMs：单段最长预算，超时强制推进，避免整节卡死在一句话上 */
@@ -1477,19 +1495,24 @@ const TTS = {
     try{
       const url = 'https://fanyi.baidu.com/gettts?lan=zh&text='+encodeURIComponent(text)+'&spd='+RS.bsd(4)+'&vol=9&pit=5&per='+RS.per()+'&type=3';
       const a = new Audio(url);
+      /* ★ 百度 gettts 有 Referer 白名单：带本站域名请求会返回空响应，必须让请求不带 Referer */
+      try{ a.referrerPolicy = 'no-referrer'; }catch(e){}
+
       if(this._audio){ try{ this._audio.pause(); }catch(e){} }
       this._audio = a;
       const fail = ()=>{
         if(TTS._audio===a) TTS._audio=null;
+        _ttsCloudDead = true;   /* 云端不可用 → 后续放宽音色 */
         const now = Date.now();
         if(now - TTS._warnTs > 4000){ TTS._warnTs = now; toast('朗读需要联网，请检查网络后重试'); }
         once();
       };
-      a.onended = ()=>{ if(TTS._audio===a) TTS._audio=null; once(); };
+      a.onended = ()=>{ if(TTS._audio===a) TTS._audio=null; _ttsCloudDead=false; once(); };
       a.onerror = fail;
       if(maxMs){ tmr = setTimeout(()=>{ if(TTS._audio===a) TTS._audio=null; try{ a.pause(); }catch(e){} once(); }, maxMs); }
       const p = a.play();
-      if(p && p.catch) p.catch(fail);
+      if(p && p.then) p.then(function(){ _ttsCloudDead=false; }, fail);
+      else if(p && p.catch) p.catch(fail);
     }catch(e){ once(); }
   },
   /* 单段最长预算：中文语音约 4 字/秒，按字数估算并留足缓冲 */
