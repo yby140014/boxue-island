@@ -645,9 +645,9 @@ img,svg{display:block}
 .en-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .en-chip small{font-weight:600;opacity:.7;margin-left:4px;font-size:11px}
 .en-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.en-seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.en-seg button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
-.en-seg button small{font-size:11px;font-weight:600;color:var(--muted)}
+.en-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.en-seg button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.en-seg button small{font-size:10px;font-weight:600;color:var(--muted)}
 .en-seg button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
 .en-seg button.on small{color:var(--brand-ink);opacity:.8}
 .en-opts{display:flex;gap:8px;margin-bottom:18px}
@@ -8649,7 +8649,7 @@ var EN_DATA = {
    1) 本机英文语音（speechSynthesis，en-*）优先：离线可用、即时
    2) 设备英文语音不可用 → 云端词典音频：有道 dictvoice(美音) 优先，百度 fanyi(no-referrer) 兜底
    注：百度 gettts 带本站 Referer 会返回空 body（见 head 的 meta referrer + Audio.referrerPolicy） */
-var _enTok = 0, _enAudio = null, _enVoiceOk = true, _enFailN = 0;
+var _enTok = 0, _enFbTok = 0, _enAudio = null, _enVoiceOk = true, _enFailN = 0;
 
 function enSayText(t){
   return String(t == null ? '' : t).replace(/\s*\/\s*/g, ', ').replace(/\s+/g, ' ').trim();
@@ -8676,6 +8676,7 @@ function enPickVoice(){
 
 function enStop(){
   _enTok++;
+  _enFbTok++;   /* 作废未读完的判分语音反馈 */
   try{ if(typeof window.speechSynthesis !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
   try{ if(_enAudio){ _enAudio.pause(); _enAudio = null; } }catch(e){}
 }
@@ -8862,7 +8863,7 @@ function renderEnglish(){
 }
 
 /* —— 单词默写（选择填空：中文选汉字 / 英文按读音选字母块） —— */
-var EN_S = { unit:'all', mode:'e2c', shuffle:true, auto:true, items:[], idx:0, right:0, wrong:[], q:null, tmr:null };
+var EN_S = { unit:'all', mode:'mix', shuffle:true, auto:true, dirs:null, items:[], idx:0, right:0, wrong:[], q:null, tmr:null };
 
 /* 英文按「读音块」切词：辅音组合 / 双写 / 元音组合 / r 控制元音 各作一块
    约束：切出来的块按顺序拼回去必须等于原词；块长度即占几个字母框（sh 占 2 格） */
@@ -8934,8 +8935,9 @@ function enAllZhChars(){
 }
 
 /* 组装一道题：tokens（空格/分隔符+字母框）、letters（每格应有字符）、groups（同一词/同一字的格子，块不能跨组）、options（选项） */
-function enBuildQ(it){
-  var e2c = EN_S.mode !== 'c2e';
+function enBuildQ(it, dir){
+  var md = dir || EN_S.mode;
+  var e2c = (md === 'e2c') || (md !== 'c2e' && Math.random() < 0.5);   /* 混合且未指定方向时随机 */
   var q = { e2c:e2c, prompt:e2c ? it.en : it.zh, tokens:[], letters:[], groups:[], groupOf:[], chunks:[], fill:[], state:'', done:false };
   if(e2c){
     enZhCore(it.zh).split('').forEach(function(c){
@@ -9000,14 +9002,15 @@ function enRenderSetup(){
     html += '<button type="button" class="en-chip" data-u="'+u.id+'">'+enEsc(u.title)+'<small>'+enAllWords(u.id).length+'</small></button>';
   });
   html += '</div>';
-  html += '<div class="en-lab">默写方向</div><div class="en-seg" id="enModeSeg">'+
-    '<button type="button" data-m="e2c">英 → 中<small>看英文 · 选汉字</small></button>'+
-    '<button type="button" data-m="c2e">中 → 英<small>看中文 · 拼字母</small></button></div>';
+  html += '<div class="en-lab">出题方式</div><div class="en-seg" id="enModeSeg">'+
+    '<button type="button" data-m="mix">混合<small>中英穿插</small></button>'+
+    '<button type="button" data-m="e2c">英 → 中<small>选汉字</small></button>'+
+    '<button type="button" data-m="c2e">中 → 英<small>拼字母</small></button></div>';
   html += '<div class="en-opts">'+
     '<button type="button" class="en-opt" id="enOptShuf">乱序出题</button>'+
     '<button type="button" class="en-opt" id="enOptAuto">自动朗读</button></div>';
   html += '<button type="button" class="btn btn-primary btn-block en-bigbtn" id="enStartBtn">开始默写</button>';
-  html += '<div class="en-tip">看题 → 点下方选项把空格按顺序填满（中文按字数、英文按字母数，一个选项可能占两格如 sh）。<br>填满自动判对错，点已填的格子可以撤销。</div>';
+  html += '<div class="en-tip">默认中英混合出题：一轮里 英 → 中 与 中 → 英 各半、随机穿插。<br>看题 → 点下方选项按顺序填满空格（中文按字数、英文按字母数，一个选项可能占两格如 sh）。<br>填满即判对错并语音播报（如「答对了，fish，鱼」），点已填的格子可撤销。</div>';
   root.innerHTML = html;
   function sync(){
     $all('#enUnitChips .en-chip', root).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-u') === EN_S.unit); });
@@ -9030,6 +9033,13 @@ function enRenderSetup(){
   sync();
 }
 
+function enRoundDirs(n, mode){
+  if(mode !== 'mix') return null;
+  var a = [];
+  for(var i = 0; i < n; i++) a.push(i % 2 ? 'c2e' : 'e2c');   /* 英→中 取 ceil 一半，中→英 取 floor 一半 */
+  return shuffle(a);
+}
+
 function enStartRound(unitId, mode, pool){
   var list;
   if(pool && pool.length){ list = pool.slice(); }
@@ -9038,6 +9048,7 @@ function enStartRound(unitId, mode, pool){
   if(EN_S.tmr){ clearTimeout(EN_S.tmr); EN_S.tmr = null; }
   EN_S.items = list; EN_S.idx = 0; EN_S.right = 0; EN_S.wrong = [];
   EN_S.mode = mode; EN_S.unit = unitId;
+  EN_S.dirs = enRoundDirs(list.length, mode);
   enRenderQ();
 }
 
@@ -9046,7 +9057,7 @@ function enRenderQ(){
   var it = EN_S.items[EN_S.idx];
   if(!it){ enRenderDone(); return; }
   enStop();
-  var q = EN_S.q = enBuildQ(it);
+  var q = EN_S.q = enBuildQ(it, EN_S.dirs ? EN_S.dirs[EN_S.idx] : null);
   var e2c = q.e2c;
   var n = EN_S.items.length, k = EN_S.idx + 1;
   var pct = Math.round((k - 1) / n * 100);
@@ -9064,7 +9075,7 @@ function enRenderQ(){
     '</div>'+
     '<div class="en-pool" id="enPool"></div>'+
     '<div id="enActs"></div>';
-  document.getElementById('enPlayBtn').onclick = function(){ enSpeak(it.en); };
+  document.getElementById('enPlayBtn').onclick = function(){ enStop(); enSpeak(it.en); };
   enRenderBlanks();
   var pool = document.getElementById('enPool');
   pool.innerHTML = q.options.map(function(c, i){
@@ -9140,6 +9151,30 @@ function enPaintScore(){
   el.innerHTML = '<b class="ok">✓ ' + EN_S.right + '</b><b class="bad">✗ ' + (EN_S.idx + 1 - EN_S.right) + '</b>';
 }
 
+/* —— 判分语音反馈：「答对了，fish，鱼。」三段各用对应语言通道：中文判定 → 英文单词 → 中文词义 ——
+   _enFbTok 令牌作废队列：切题 / 离开弹层 / 点 🔊 都会让还没读完的反馈立即停下 */
+function enFeedback(it, ok, done){
+  var tok = ++_enFbTok;
+  var parts = [
+    { zh:true,  s: ok ? '答对了' : '答错了' },
+    { zh:false, s: it.en },
+    { zh:true,  s: enZhCore(it.zh) }
+  ];
+  var i = 0;
+  function step(){
+    if(tok !== _enFbTok) return;
+    if(i >= parts.length){ if(done) done(); return; }
+    var p = parts[i++];
+    function nxt(){
+      if(tok !== _enFbTok) return;
+      setTimeout(function(){ if(tok === _enFbTok) step(); }, 60);
+    }
+    if(p.zh) speak(p.s, { onend:nxt });
+    else enSpeak(p.s, { onend:nxt });
+  }
+  step();
+}
+
 function enCheck(){
   var q = EN_S.q, it = EN_S.items[EN_S.idx];
   if(!q || q.done || !it) return;
@@ -9153,9 +9188,16 @@ function enCheck(){
   var res = document.getElementById('enRes');
   if(ok){
     EN_S.right++; enMark(it.en, true);
-    if(res) res.innerHTML = '<div class="en-res ok">✓ 答对了！</div>';
+    if(res) res.innerHTML = '<div class="en-res ok">✓ 答对了！<small>' + enEsc(it.en) + ' · ' + enEsc(enZhCore(it.zh)) + '</small></div>';
     enPaintScore();
-    EN_S.tmr = setTimeout(function(){ EN_S.tmr = null; enNext(); }, 780);
+    var qref = q;
+    var autoNext = function(){
+      if(EN_S.q !== qref || !document.querySelector('#enRoot .en-card')) return;   /* 已切题 / 已离开 */
+      if(EN_S.tmr){ clearTimeout(EN_S.tmr); EN_S.tmr = null; }
+      enNext();
+    };
+    EN_S.tmr = setTimeout(autoNext, 15000);   /* 兜底：反馈朗读异常也不能把人卡在本题 */
+    enFeedback(it, true, function(){ setTimeout(autoNext, 160); });
   } else {
     EN_S.wrong.push(it); enMark(it.en, false);
     enPaintScore();
@@ -9168,7 +9210,7 @@ function enCheck(){
       acts.innerHTML = '<button type="button" class="btn btn-primary btn-block en-bigbtn" id="enNextBtn">下一题</button>';
       document.getElementById('enNextBtn').onclick = function(){ enNext(); };
     }
-    enSpeak(it.en);
+    enFeedback(it, false);
   }
 }
 
@@ -9186,11 +9228,11 @@ function enRenderDone(){
   try{ bumpAct('en'); }catch(e){}
   var n = EN_S.items.length, right = EN_S.right;
   var acc = n ? Math.round(right / n * 100) : 0;
-  var e2c = EN_S.mode !== 'c2e';
+  var mdTxt = EN_S.mode === 'mix' ? '混合出题 · 英 → 中 + 中 → 英' : (EN_S.mode === 'c2e' ? '中 → 英' : '英 → 中');
   var html = '<div class="en-done">'+
     '<div class="en-done-ico">' + (right === n ? '🎉' : (acc >= 80 ? '👍' : '💪')) + '</div>'+
     '<div class="en-done-t">' + (right === n ? '全部答对！' : '本轮完成') + '</div>'+
-    '<div class="en-done-s">' + (e2c ? '英 → 中' : '中 → 英') + ' · 共 ' + n + ' 题 · 答对 ' + right + ' 题 · 正确率 ' + acc + '%</div>'+
+    '<div class="en-done-s">' + mdTxt + ' · 共 ' + n + ' 题 · 答对 ' + right + ' 题 · 正确率 ' + acc + '%</div>'+
     '</div>';
   if(EN_S.wrong.length){
     html += '<div class="en-lab" style="margin-top:14px">错题回顾（点 🔊 听读音）</div><div class="en-wrongbox">';
