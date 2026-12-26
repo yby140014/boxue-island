@@ -632,6 +632,77 @@ img,svg{display:block}
 .zg-stop{width:92px;height:46px;border:1px solid var(--line);border-radius:23px;background:var(--surface);color:var(--ink2);font-size:15px;font-weight:700;cursor:pointer}
 .zg-hint{margin-top:9px;font-size:12.5px;color:var(--muted);text-align:center}
 
+
+/* ===== 英语模块（单词默写 / 句子点读 / 字母表 / 名词复数） ===== */
+.en-hero .en-hero-t{font-size:16px;font-weight:800}
+.en-hero .en-hero-s{font-size:12px;color:var(--muted);margin-top:4px}
+.en-prog{height:7px;border-radius:999px;background:var(--surface3);margin:12px 0 7px;overflow:hidden}
+.en-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.en-hero-cap{font-size:12px;color:var(--ink2);font-weight:600}
+.en-updated{font-size:11.5px;color:var(--muted);text-align:center;margin:16px 0 4px;line-height:1.6}
+.en-lab{font-size:12px;font-weight:800;color:var(--muted);margin:2px 2px 9px;letter-spacing:.4px}
+.en-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.en-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.en-chip small{font-weight:600;opacity:.7;margin-left:4px;font-size:11px}
+.en-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.en-seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.en-seg button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.en-seg button small{font-size:11px;font-weight:600;color:var(--muted)}
+.en-seg button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.en-seg button.on small{color:var(--brand-ink);opacity:.8}
+.en-opts{display:flex;gap:8px;margin-bottom:18px}
+.en-opt{flex:1;padding:9px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.en-opt.on{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+.en-tip{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:12px;text-align:center}
+.en-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:8px}
+.en-top .ok{color:var(--success);margin-right:10px}
+.en-top .bad{color:var(--danger)}
+.en-bar{height:6px;border-radius:999px;background:var(--surface3);overflow:hidden;margin-bottom:14px}
+.en-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .25s}
+.en-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 16px 20px;text-align:center;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.en-tag{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.4px;margin-bottom:14px}
+.en-big{font-size:38px;font-weight:800;line-height:1.25;color:var(--ink);word-break:break-word}
+.en-big.zh{font-size:30px}
+.en-spk{margin-top:16px;display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:999px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand-ink);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.en-spk:active{transform:scale(.96)}
+.en-hint{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.55}
+.en-ans{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.en-ans-zh{font-size:27px;font-weight:800;color:var(--brand-ink);line-height:1.3}
+.en-ans-en{font-size:30px;font-weight:800;color:var(--ink);line-height:1.3;word-break:break-word}
+.en-ans-sub{font-size:14px;color:var(--muted);margin-top:5px;font-weight:600}
+.en-bigbtn{padding:15px 18px;font-size:16px}
+.en-judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.en-jok,.en-jbad{padding:15px 10px;border-radius:14px;border:none;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.en-jok{background:var(--success);color:#fff}
+.en-jbad{background:var(--danger);color:#fff}
+.en-done{text-align:center;padding:8px 0 4px}
+.en-done-ico{font-size:44px;line-height:1.2}
+.en-done-t{font-size:20px;font-weight:800;margin-top:6px}
+.en-done-s{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.en-wrongbox{margin-bottom:16px}
+.en-wrong{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--danger-soft);margin-bottom:8px}
+.en-wrong b{font-size:16px;color:var(--ink)}
+.en-wrong span{font-size:13px;color:var(--ink2)}
+.en-wrong-u{font-size:11px;color:var(--muted);margin-top:2px}
+.en-wrong .en-spk-s{margin-top:0;padding:8px 12px;font-size:14px;flex:none}
+.en-done-btns{display:flex;flex-direction:column;gap:10px}
+.en-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.en-ugroup{margin-bottom:16px}
+.en-ug-t{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px;letter-spacing:.3px}
+.en-sent{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.en-sent-en{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.en-sent-spk{flex:none;font-size:15px;color:var(--brand)}
+.en-sent-zh{font-size:13px;color:var(--muted);margin-top:4px}
+.en-letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.en-letter{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:inherit}
+.en-letter b{font-size:24px;color:var(--brand);line-height:1.1}
+.en-letter i{font-style:normal;font-size:13px;color:var(--muted);font-weight:700}
+.en-letter:active{transform:scale(.95)}
+.en-pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.en-prule{font-size:14px;font-weight:800;color:var(--ink)}
+.en-pchg{font-size:13px;color:var(--brand-ink);font-weight:700;margin-top:4px}
+.en-pex{font-size:13px;color:var(--ink2);margin-top:5px;line-height:1.55}
+#enRoot{max-width:640px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -706,6 +777,8 @@ img,svg{display:block}
     <section class="screen" id="screen-chinese"></section>
     <!-- 数学 -->
     <section class="screen" id="screen-math"></section>
+    <!-- 英语 -->
+    <section class="screen" id="screen-english"></section>
     <section class="screen" id="screen-science"></section>
     <!-- 成长 -->
     <section class="screen" id="screen-growth"></section>
@@ -717,6 +790,7 @@ img,svg{display:block}
     <div class="tab active" data-screen="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="tab-label">首页</span></div>
     <div class="tab" data-screen="chinese"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span class="tab-label">语文</span></div>
     <div class="tab" data-screen="math"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span class="tab-label">数学</span></div>
+    <div class="tab" data-screen="english"><svg viewBox="0 0 24 24"><path d="M5 19L12 5l7 14"/><path d="M8.2 14h7.6"/></svg><span class="tab-label">英语</span></div>
     <div class="tab" data-screen="science"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span class="tab-label">科学</span></div>
     <div class="tab" data-screen="growth"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg><span class="tab-label">成长</span><span class="tab-dot hidden" id="tabDot"></span></div>
     <div class="tab" data-screen="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><span class="tab-label">我的</span></div>
@@ -3636,10 +3710,18 @@ function renderSideToc(name){
       {t:'应用题挑战', fn:function(){ markMathSeen('应用题挑战'); openWordProb(); }},
       {t:'学堂随测',   fn:openSchoolQuiz}
     ];
+  } else if(name === 'english'){
+    items = [
+      {t:'单词默写', fn:openEnDict},
+      {t:'句子点读', fn:openEnSents},
+      {t:'字母表',   fn:openEnLetters},
+      {t:'名词复数', fn:openEnPlural}
+    ];
   } else if(name === 'home'){
     items = [
       {t:'语文', fn:function(){ showScreen('chinese'); }},
       {t:'数学', fn:function(){ showScreen('math'); }},
+      {t:'英语', fn:function(){ showScreen('english'); }},
       {t:'科学', fn:function(){ showScreen('science'); }}
     ];
   }
@@ -3661,6 +3743,7 @@ function showScreen(name){
   if(name==='math') renderMath();
   if(name==='growth') renderGrowth();
   if(name==='profile') renderProfile();
+  if(name==='english') renderEnglish();
   if(name==='science') renderScience();
   renderSideToc(name);
   document.getElementById('screens').scrollTop = 0;
@@ -8487,6 +8570,509 @@ function renderKktReview(){
    独立页 public/science.html 由「科学·思维导图与考点自测.html」复制而来，
    自身零外部依赖、可离线、可打印 PDF。
    此处仅首次构建一次 iframe，避免每次切 tab 重载导致思维导图编辑/自测作答丢失。 */
+/* ============ 英语模块（单词默写 · 句子点读 · 字母表 · 名词复数） ============ */
+/* 数据来自《英语默写归档.docx》（三年级上册各单元听写词汇与例句），随默写作业补充时只改 EN_DATA 即可 */
+var EN_DATA = {
+  meta: {"title": "三年级上册英语默写", "note": "整理于 2026-12-26 · 随每次英语默写作业持续补充更新"},
+  units: [
+    { id: "U1", title: "U1 问候与情绪",
+      groups: [
+        { t: "单词", items: [["happy", "开心的"], ["sad", "伤心的"], ["angry", "生气的"], ["tired", "疲倦的"], ["thirsty", "口渴的"], ["cold", "冷的"]] }
+      ],
+      sents: [["How are you?", "你好吗？"], ["I'm fine, thank you.", "我很好，谢谢。"]],
+      note: "另：26 个英文字母（默写过关）。",
+    },
+    { id: "U2", title: "U2 家庭",
+      groups: [
+        { t: "单词（家庭成员）", items: [["father", "爸爸"], ["mother", "妈妈"], ["grandfather", "爷爷、外公"], ["grandmother", "奶奶、外婆"], ["brother", "哥哥、弟弟"], ["sister", "姐姐、妹妹"], ["me", "我"]] },
+        { t: "单词（核心词）", items: [["family", "家庭"], ["my", "我的"], ["name", "名字"], ["is", "是"], ["this", "这、这个"], ["and", "和"], ["she", "她"], ["he", "他"], ["who", "谁"], ["twin", "双胞胎之一"], ["big", "大的"], ["tree", "树"]] }
+      ],
+      sents: [["This is my father.", "这是我的爸爸。"], ["He is tall.", "他很高。"]],
+    },
+    { id: "U3", title: "U3 身体与运动",
+      groups: [
+        { t: "单词（身体部位）", items: [["head", "头"], ["eye", "眼睛"], ["ear", "耳朵"], ["mouth", "嘴巴"], ["hair", "头发"], ["nose", "鼻子"], ["face", "脸"], ["a / an", "一、一个"]] },
+        { t: "单词（运动）", items: [["skip", "跳绳"], ["run", "跑"], ["fly a kite", "放风筝"], ["skateboard", "滑滑板"], ["ride a bike", "骑自行车"], ["jump", "跳"]] }
+      ],
+      sents: [["I can jump, but I can't skateboard.", "我会跳，但我不会滑滑板。"], ["How do we have fun?", "我们怎样才能玩得开心？"]],
+    },
+    { id: "U4", title: "U4 外貌",
+      groups: [
+        { t: "短语", items: [["a big head", "一个大头"], ["a round face", "一张圆脸"], ["small eyes", "小眼睛"], ["big ears", "大耳朵"], ["a small mouth", "一张小嘴"], ["a big nose", "一个大鼻子"], ["long hair", "长发"], ["short hair", "短发"]] }
+      ],
+      sents: [["I have a small nose.", "我有一个小鼻子。"]],
+    },
+    { id: "U5", title: "U5 食物",
+      groups: [
+        { t: "单词（一）", items: [["milk", "牛奶"], ["juice", "果汁"], ["tomato", "西红柿"], ["carrot", "胡萝卜"], ["apple", "苹果"], ["banana", "香蕉"], ["grape", "葡萄"], ["meat", "肉"]] },
+        { t: "单词（二）", items: [["fish", "鱼、鱼肉"], ["food", "食物"], ["fruit", "水果"], ["vegetable", "蔬菜"], ["chicken", "鸡肉"], ["soup", "汤"], ["cut", "切"], ["we", "我们"]] }
+      ],
+      sents: [["We cut fruit and food.", "我们切水果和食物。"], ["Fish soup is chicken food.", "鱼汤是鸡肉食物。"]],
+    },
+    { id: "U6", title: "U6 动物",
+      groups: [
+        { t: "单词（动物）", items: [["squirrel", "松鼠"], ["rabbit", "兔子"], ["cat", "猫"], ["dog", "狗"], ["mouse / mice", "老鼠（单数 / 复数）"], ["frog", "青蛙"], ["like", "喜欢"]] },
+        { t: "单词（形容词等）", items: [["tail", "尾巴"], ["nice", "美好的"], ["small", "小的"], ["big", "大的"], ["cute", "可爱的"], ["bad", "坏的"], ["have", "有"], ["has", "有（第三人称单数）"]] }
+      ],
+      sents: [["What is it?", "它是什么？"], ["It is a mouse.", "它是一只老鼠。"], ["What are they?", "它们是什么？"], ["They are rabbits.", "它们是兔子。"]],
+    },
+    { id: "U7", title: "U7 天气",
+      groups: [
+        { t: "单词", items: [["sun", "太阳"], ["sunny", "晴朗的"], ["wind", "风"], ["windy", "有风的"], ["rain", "雨"], ["rainy", "有雨的"], ["cloud", "云"], ["cloudy", "多云的"]] }
+      ],
+      sents: [["How's the weather in Shenzhen?", "深圳的天气怎么样？"], ["It's cloudy.", "今天多云。"]],
+    },
+    { id: "U8", title: "U8 生日",
+      groups: [
+        { t: "单词", items: [["cake", "蛋糕"], ["candle", "蜡烛"], ["gift", "礼物"], ["toy plane", "玩具飞机"], ["doll", "娃娃"], ["card", "卡片"], ["noodles", "面条"], ["balloon", "气球"]] }
+      ],
+      sents: []
+    }
+  ],
+  letters: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"],
+  letterNote: "26 个英文字母（默写过关）",
+  plurals: [{"r": "一般情况", "c": "直接 +s", "e": "apple → apples；pencil → pencils"}, {"r": "以 s、x、sh、ch 结尾", "c": "+es", "e": "bus → buses；dish → dishes；box → boxes"}, {"r": "辅音字母 + y 结尾", "c": "变 y 为 i 再 +es", "e": "lady → ladies；fly → flies"}, {"r": "以 f、fe 结尾", "c": "变 f/fe 为 v 再 +es", "e": "leaf → leaves；knife → knives"}, {"r": "以 o 结尾", "c": "有生命 +es；无生命 +s", "e": "potato → potatoes；photo → photos"}]
+};
+
+/* —— 英语语音：英文单词/句子走独立通道，不碰中文朗读队列 ——
+   1) 本机英文语音（speechSynthesis，en-*）优先：离线可用、即时
+   2) 设备英文语音不可用 → 云端词典音频：有道 dictvoice(美音) 优先，百度 fanyi(no-referrer) 兜底
+   注：百度 gettts 带本站 Referer 会返回空 body（见 head 的 meta referrer + Audio.referrerPolicy） */
+var _enTok = 0, _enAudio = null, _enVoiceOk = true, _enFailN = 0;
+
+function enSayText(t){
+  return String(t == null ? '' : t).replace(/\s*\/\s*/g, ', ').replace(/\s+/g, ' ').trim();
+}
+
+function enPickVoice(){
+  try{
+    if(typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') return null;
+    var vs = window.speechSynthesis.getVoices() || [], ev = [], i;
+    for(i = 0; i < vs.length; i++){
+      var v = vs[i] || {};
+      if(/^en([-_]|$)/i.test(v.lang || '') || /english/i.test(v.name || '')) ev.push(v);
+    }
+    if(!ev.length) return null;
+    var want = (RS.gender === 'male')
+      ? /male|男|David|Mark|Guy|Daniel|Alex|Fred|Rishi|George|Ryan|Arthur|Oliver/i
+      : /female|女|Zira|Samantha|Victoria|Karen|Moira|Serena|Aria|Jenny|Susan|Catherine|Google US English/i;
+    for(i = 0; i < ev.length; i++){
+      if(want.test((ev[i].name || '') + ' ' + (ev[i].voiceURI || ''))) return ev[i];
+    }
+    return ev[0];
+  }catch(e){ return null; }
+}
+
+function enStop(){
+  _enTok++;
+  try{ if(typeof window.speechSynthesis !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+  try{ if(_enAudio){ _enAudio.pause(); _enAudio = null; } }catch(e){}
+}
+
+function enAudioUrls(text){
+  var q = encodeURIComponent(text), urls = [];
+  if(text.indexOf(',') < 0 && text.length <= 48) urls.push('https://dict.youdao.com/dictvoice?audio=' + q + '&type=2');
+  urls.push('https://fanyi.baidu.com/gettts?lan=en&text=' + q + '&spd=4&vol=9&pit=5&per=' + RS.per() + '&type=3');
+  return urls;
+}
+
+function enPlayCloud(text, tok, onend){
+  var urls = enAudioUrls(text), i = 0;
+  function done(){ if(onend){ var f = onend; onend = null; f(); } }
+  function next(){
+    if(tok !== _enTok) return;
+    if(i >= urls.length){ _enVoiceOk = true; _enFailN = 0; done(); return; }   /* 云端也不可用 → 恢复设备语音，下句重试 */
+    var a;
+    try{ a = new Audio(urls[i++]); }catch(e){ next(); return; }
+    try{ a.referrerPolicy = 'no-referrer'; }catch(e){}
+    try{ a.preload = 'auto'; }catch(e){}
+    _enAudio = a;
+    var fin = false, poll = null;
+    function ok(){
+      if(fin) return; fin = true;
+      if(poll){ clearInterval(poll); poll = null; }
+      try{ a.onended = null; a.onerror = null; }catch(e){}
+      if(_enAudio === a) _enAudio = null;
+      done();
+    }
+    function bad(){
+      if(fin) return; fin = true;
+      if(poll){ clearInterval(poll); poll = null; }
+      try{ a.onended = null; a.onerror = null; a.pause(); }catch(e){}
+      if(_enAudio === a) _enAudio = null;
+      next();
+    }
+    a.onended = ok;
+    a.onerror = bad;
+    var p = null;
+    try{ p = a.play(); }catch(e){ bad(); return; }
+    if(p && typeof p.then === 'function') p.then(function(){}, function(){ bad(); });
+    poll = setInterval(function(){
+      if(fin) return;
+      if(tok !== _enTok){ fin = true; clearInterval(poll); poll = null; try{ a.pause(); }catch(e){} return; }
+      try{ if(a.ended || (a.duration > 0 && a.currentTime >= a.duration - 0.12)) ok(); }catch(e){}
+    }, 180);
+    setTimeout(function(){ if(!fin && tok === _enTok) ok(); }, 12000);
+  }
+  next();
+}
+
+/* 朗读英文（单词 / 句子 / 字母）。opt.onend 收尾回调；opt.rate 基础语速（默认 0.86，再乘阅读设置系数） */
+function enSpeak(text, opt){
+  opt = opt || {};
+  var say = enSayText(text);
+  if(!say){ if(typeof opt.onend === 'function') opt.onend(); return; }
+  /* 静音上一个：作废中文朗读队列（不弹 toast）+ 停设备语音 + 停英文音频 */
+  try{ _readToken++; if(typeof lsStopSpeech === 'function') lsStopSpeech(); if(typeof lsClearReading === 'function') lsClearReading(); }catch(e){}
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+  try{ if(_enAudio){ _enAudio.pause(); _enAudio = null; } }catch(e){}
+  var tok = ++_enTok;
+  var onend = (typeof opt.onend === 'function') ? opt.onend : null;
+  var fired = false;
+  function end(){ if(fired) return; fired = true; if(onend){ var f = onend; onend = null; f(); } }
+  function cloud(devFail){
+    if(fired || tok !== _enTok) return;
+    if(devFail){
+      _enFailN++; if(_enFailN >= 2) _enVoiceOk = false;
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}   /* 防止设备语音迟到发声与云端音频重叠 */
+    }
+    enPlayCloud(say, tok, end);
+  }
+  var hv = _enVoiceOk ? enPickVoice() : null;
+  if(hv){
+    try{
+      var u = new SpeechSynthesisUtterance(say);
+      u.voice = hv;
+      u.lang = hv.lang || 'en-US';
+      u.rate = Math.max(0.5, Math.min(1.3, (typeof opt.rate === 'number' ? opt.rate : 0.86) * RS.factor()));
+      u.pitch = 1;
+      var started = false, gaveUp = false, budget = null;
+      function onBudget(){
+        if(fired || gaveUp) return;
+        if(tok !== _enTok){ gaveUp = true; return; }
+        var spk = false;
+        try{ spk = !!(window.speechSynthesis && window.speechSynthesis.speaking); }catch(e){}
+        if(!started && spk) started = true;   /* 有的平板正常发声却不回调 onstart，不能据此判失败 */
+        if(!started){ gaveUp = true; cloud(true); return; }   /* 引擎自称空闲又没发声 → 铁证失败，改走云端音频 */
+        _enFailN++; if(_enFailN >= 2) _enVoiceOk = false;
+        end();                                                 /* 能发声却不回报 onend → 按估算时长收尾 */
+      }
+      budget = setTimeout(onBudget, 1600 + say.length * 140);
+      u.onstart = function(){ if(!gaveUp) started = true; };
+      u.onend = function(){ if(gaveUp || fired) return; _enFailN = 0; clearTimeout(budget); end(); };
+      u.onerror = function(){
+        if(gaveUp || fired) return;
+        clearTimeout(budget);
+        if(started){ end(); } else { gaveUp = true; cloud(true); }
+      };
+      setTimeout(function(){
+        if(fired || gaveUp || tok !== _enTok) return;
+        try{ window.speechSynthesis.speak(u); }
+        catch(e){ gaveUp = true; clearTimeout(budget); cloud(true); }
+      }, 30);
+      return;
+    }catch(e){}
+  }
+  cloud(false);
+}
+
+function enEsc(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* 取单词列表：unitId='all' 时按英文去重（big 在 U2 / U6 各出现一次） */
+function enAllWords(unitId){
+  var all = !unitId || unitId === 'all', out = [], seen = {};
+  EN_DATA.units.forEach(function(u){
+    if(!all && u.id !== unitId) return;
+    (u.groups || []).forEach(function(g){
+      (g.items || []).forEach(function(it){
+        var k = String(it[0] || '').toLowerCase();
+        if(all && seen[k]) return;
+        seen[k] = 1;
+        out.push({ en:it[0], zh:it[1], unit:u.id, grp:g.t });
+      });
+    });
+  });
+  return out;
+}
+
+function enAllSents(){
+  var out = [];
+  EN_DATA.units.forEach(function(u){
+    (u.sents || []).forEach(function(it){ out.push({ en:it[0], zh:it[1], unit:u.id }); });
+  });
+  return out;
+}
+
+function enKnowMap(){
+  var P = state.progress;
+  if(!P.enKnow) P.enKnow = {};
+  return P.enKnow;
+}
+/* 记一次默写结果：答对记入掌握，答错从掌握里移除（掌握度 = 最近一次是否答对） */
+function enMark(word, ok){
+  var m = enKnowMap(), k = String(word || '').toLowerCase();
+  if(!k) return;
+  if(ok) m[k] = (m[k] || 0) + 1; else delete m[k];
+  saveState();
+}
+
+/* —— 英语首页 —— */
+function renderEnglish(){
+  var s = document.getElementById('screen-english'); if(!s) return;
+  var words = enAllWords('all'), km = enKnowMap(), known = 0, i;
+  for(i = 0; i < words.length; i++){ if(km[String(words[i].en).toLowerCase()]) known++; }
+  var total = words.length;
+  var pct = total ? Math.round(known / total * 100) : 0;
+  var sents = enAllSents().length;
+  var mods = [
+    {ico:'📝', t:'单词默写', s:'英→中 / 中→英 · 带读音', bg:'var(--brand-soft)', fg:'#5B6CFF', fn:openEnDict, badge:'核心'},
+    {ico:'💬', t:'句子点读', s:sents + ' 句 · 英汉对照', bg:'var(--accent-soft)', fg:'#FF8A3D', fn:openEnSents},
+    {ico:'🔤', t:'字母表', s:'26 个字母 · 听音跟读', bg:'var(--success-soft)', fg:'#1FB874', fn:openEnLetters},
+    {ico:'📐', t:'名词复数', s:'单数→复数规则速查', bg:'var(--brand-soft)', fg:'#8B5CF6', fn:openEnPlural}
+  ];
+  s.innerHTML =
+    '<div class="card tint mb en-hero">'+
+      '<div class="en-hero-t">'+enEsc(EN_DATA.meta.title)+'</div>'+
+      '<div class="en-hero-s">'+EN_DATA.units.length+' 个单元 · 共 '+total+' 个单词 · '+sents+' 个句子</div>'+
+      '<div class="en-prog"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="en-hero-cap">已掌握 '+known+' / '+total+' 词'+(known ? (' · '+pct+'%') : ' · 去默写试试')+'</div>'+
+    '</div>'+
+    '<div class="section-title">英语模块 <span class="st-sub">三年级上册</span></div>'+
+    '<div class="mod-grid">'+ mods.map(function(m, idx){
+      return '<div class="mod" data-ei="'+idx+'">'+
+        (m.badge ? '<div class="mod-badge">'+m.badge+'</div>' : '')+
+        '<div class="mod-ico" style="background:'+m.bg+';color:'+m.fg+'">'+m.ico+'</div>'+
+        '<div class="mod-title">'+m.t+'</div><div class="mod-sub">'+m.s+'</div></div>';
+    }).join('') +'</div>'+
+    '<div class="en-updated">'+enEsc(EN_DATA.meta.note)+'</div>';
+  $all('.mod', s).forEach(function(c){ c.onclick = mods[+c.dataset.ei].fn; });
+}
+
+/* —— 单词默写 —— */
+var EN_S = { unit:'all', mode:'e2c', shuffle:true, auto:true, items:[], idx:0, right:0, wrong:[] };
+
+function openEnDict(){
+  openOverlay('英语单词默写', '<div id="enRoot"></div>', '', function(){
+    OV_LEAVE_HOOK = function(){ try{ enStop(); }catch(e){} };
+    enRenderSetup();
+  });
+}
+
+function enRenderSetup(){
+  var root = document.getElementById('enRoot'); if(!root) return;
+  var html = '<div class="en-lab">选择单元</div><div class="en-chips" id="enUnitChips">'+
+    '<button type="button" class="en-chip" data-u="all">全部<small>'+enAllWords('all').length+'</small></button>';
+  EN_DATA.units.forEach(function(u){
+    html += '<button type="button" class="en-chip" data-u="'+u.id+'">'+enEsc(u.title)+'<small>'+enAllWords(u.id).length+'</small></button>';
+  });
+  html += '</div>';
+  html += '<div class="en-lab">默写方向</div><div class="en-seg" id="enModeSeg">'+
+    '<button type="button" data-m="e2c">英 → 中<small>看英文 · 写中文</small></button>'+
+    '<button type="button" data-m="c2e">中 → 英<small>看中文 · 写英文</small></button></div>';
+  html += '<div class="en-opts">'+
+    '<button type="button" class="en-opt" id="enOptShuf">乱序出题</button>'+
+    '<button type="button" class="en-opt" id="enOptAuto">自动朗读</button></div>';
+  html += '<button type="button" class="btn btn-primary btn-block en-bigbtn" id="enStartBtn">开始默写</button>';
+  html += '<div class="en-tip">在纸上写答案 → 点「显示答案」自己核对 → 选「答对了 / 没答对」。<br>中→英 时点 🔊 听发音（听写）；英→中 时点 🔊 跟着读。</div>';
+  root.innerHTML = html;
+  function sync(){
+    $all('#enUnitChips .en-chip', root).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-u') === EN_S.unit); });
+    $all('#enModeSeg button', root).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m') === EN_S.mode); });
+    var a = document.getElementById('enOptShuf'), b = document.getElementById('enOptAuto');
+    if(a) a.classList.toggle('on', !!EN_S.shuffle);
+    if(b) b.classList.toggle('on', !!EN_S.auto);
+    var sb = document.getElementById('enStartBtn');
+    if(sb) sb.textContent = '开始默写（' + enAllWords(EN_S.unit).length + ' 词）';
+  }
+  $all('#enUnitChips .en-chip', root).forEach(function(b){
+    b.onclick = function(){ EN_S.unit = b.getAttribute('data-u'); sync(); };
+  });
+  $all('#enModeSeg button', root).forEach(function(b){
+    b.onclick = function(){ EN_S.mode = b.getAttribute('data-m'); sync(); };
+  });
+  document.getElementById('enOptShuf').onclick = function(){ EN_S.shuffle = !EN_S.shuffle; sync(); };
+  document.getElementById('enOptAuto').onclick = function(){ EN_S.auto = !EN_S.auto; sync(); };
+  document.getElementById('enStartBtn').onclick = function(){ enStartRound(EN_S.unit, EN_S.mode, null); };
+  sync();
+}
+
+function enStartRound(unitId, mode, pool){
+  var list;
+  if(pool && pool.length){ list = pool.slice(); }
+  else { list = enAllWords(unitId); if(EN_S.shuffle) list = shuffle(list); }
+  if(!list.length) return;
+  EN_S.items = list; EN_S.idx = 0; EN_S.right = 0; EN_S.wrong = [];
+  EN_S.mode = mode; EN_S.unit = unitId;
+  enRenderQ();
+}
+
+function enRenderQ(){
+  var root = document.getElementById('enRoot'); if(!root) return;
+  var it = EN_S.items[EN_S.idx];
+  if(!it){ enRenderDone(); return; }
+  var e2c = EN_S.mode !== 'c2e';
+  var n = EN_S.items.length, k = EN_S.idx + 1;
+  var pct = Math.round((k - 1) / n * 100);
+  root.innerHTML =
+    '<div class="en-top"><div>第 ' + k + ' / ' + n + ' 题</div>'+
+      '<div class="en-score"><b class="ok">✓ ' + EN_S.right + '</b><b class="bad">✗ ' + (EN_S.idx - EN_S.right) + '</b></div></div>'+
+    '<div class="en-bar"><i style="width:' + pct + '%"></i></div>'+
+    '<div class="en-card">'+
+      '<div class="en-tag">' + enEsc(it.unit) + ' · ' + (e2c ? '英 → 中' : '中 → 英') + '</div>'+
+      '<div class="en-big' + (e2c ? '' : ' zh') + '" id="enPrompt">' + enEsc(e2c ? it.en : it.zh) + '</div>'+
+      '<button type="button" class="en-spk" id="enPlayBtn">🔊 ' + (e2c ? '读单词' : '听单词') + '</button>'+
+      '<div class="en-hint">' + (e2c ? '在纸上写出它的中文意思，再点下面按钮核对' : '听发音，在纸上拼写出英文单词，再核对') + '</div>'+
+      '<div class="en-ans" id="enAns" style="display:none"></div>'+
+    '</div>'+
+    '<div id="enActs"></div>';
+  document.getElementById('enPlayBtn').onclick = function(){ enSpeak(it.en); };
+  enPaintActs();
+  if(EN_S.auto) enSpeak(it.en);
+}
+
+function enPaintActs(){
+  var box = document.getElementById('enActs'); if(!box) return;
+  if(!EN_S.revealed){
+    box.innerHTML = '<button type="button" class="btn btn-primary btn-block en-bigbtn" id="enRevealBtn">显示答案</button>';
+    document.getElementById('enRevealBtn').onclick = enReveal;
+  } else {
+    box.innerHTML = '<div class="en-judge">'+
+      '<button type="button" class="en-jok" id="enOkBtn">✓ 我答对了</button>'+
+      '<button type="button" class="en-jbad" id="enBadBtn">✗ 没答对</button></div>';
+    document.getElementById('enOkBtn').onclick = function(){ enJudge(true); };
+    document.getElementById('enBadBtn').onclick = function(){ enJudge(false); };
+  }
+}
+
+function enReveal(){
+  var it = EN_S.items[EN_S.idx]; if(!it) return;
+  EN_S.revealed = true;
+  var ans = document.getElementById('enAns');
+  if(ans){
+    var e2c = EN_S.mode !== 'c2e';
+    ans.innerHTML = e2c
+      ? '<div class="en-ans-zh">' + enEsc(it.zh) + '</div><div class="en-ans-sub">' + enEsc(it.en) + '</div>'
+      : '<div class="en-ans-en">' + enEsc(it.en) + '</div><div class="en-ans-sub">' + enEsc(it.zh) + '</div>';
+    ans.style.display = 'block';
+  }
+  enPaintActs();
+  enSpeak(it.en);
+}
+
+function enJudge(ok){
+  var it = EN_S.items[EN_S.idx]; if(!it) return;
+  if(ok){ EN_S.right++; enMark(it.en, true); }
+  else { EN_S.wrong.push(it); enMark(it.en, false); }
+  EN_S.idx++;
+  EN_S.revealed = false;
+  enRenderQ();
+}
+
+function enRenderDone(){
+  var root = document.getElementById('enRoot'); if(!root) return;
+  enStop();
+  try{ bumpAct('en'); }catch(e){}
+  var n = EN_S.items.length, right = EN_S.right;
+  var acc = n ? Math.round(right / n * 100) : 0;
+  var e2c = EN_S.mode !== 'c2e';
+  var html = '<div class="en-done">'+
+    '<div class="en-done-ico">' + (right === n ? '🎉' : (acc >= 80 ? '👍' : '💪')) + '</div>'+
+    '<div class="en-done-t">' + (right === n ? '全部答对！' : '本轮完成') + '</div>'+
+    '<div class="en-done-s">' + (e2c ? '英 → 中' : '中 → 英') + ' · 共 ' + n + ' 题 · 答对 ' + right + ' 题 · 正确率 ' + acc + '%</div>'+
+    '</div>';
+  if(EN_S.wrong.length){
+    html += '<div class="en-lab" style="margin-top:14px">错题回顾（点 🔊 听读音）</div><div class="en-wrongbox">';
+    EN_S.wrong.forEach(function(it, i){
+      html += '<div class="en-wrong"><div><b>' + enEsc(it.en) + '</b><span> ' + enEsc(it.zh) + '</span>'+
+        '<div class="en-wrong-u">' + enEsc(it.unit) + '</div></div>'+
+        '<button type="button" class="en-spk en-spk-s" data-w="' + i + '">🔊</button></div>';
+    });
+    html += '</div>';
+  }
+  html += '<div class="en-done-btns">';
+  if(EN_S.wrong.length) html += '<button type="button" class="btn btn-primary btn-block" id="enRetryWrong">重练错题（' + EN_S.wrong.length + '）</button>';
+  html += '<button type="button" class="btn btn-block" id="enAgain">再练一轮</button>'+
+          '<button type="button" class="btn btn-ghost btn-block" id="enBackSetup">换单元 / 换方向</button></div>';
+  root.innerHTML = html;
+  $all('.en-spk-s', root).forEach(function(b){
+    b.onclick = function(){ var it = EN_S.wrong[+b.getAttribute('data-w')]; if(it) enSpeak(it.en); };
+  });
+  var rw = document.getElementById('enRetryWrong');
+  if(rw) rw.onclick = function(){ var p = EN_S.wrong.slice(); enStartRound(EN_S.unit, EN_S.mode, p); };
+  document.getElementById('enAgain').onclick = function(){ enStartRound(EN_S.unit, EN_S.mode, null); };
+  document.getElementById('enBackSetup').onclick = function(){ enStop(); enRenderSetup(); };
+}
+
+/* —— 句子点读 —— */
+function openEnSents(){
+  var boxHtml = '<div class="en-lab">选择单元</div><div class="en-chips" id="enSUnit"></div><div id="enSList"></div>';
+  openOverlay('英语句子点读', boxHtml, '', function(){
+    OV_LEAVE_HOOK = function(){ try{ enStop(); }catch(e){} };
+    var cur = 'all';
+    var chipBox = document.getElementById('enSUnit');
+    var h = '<button type="button" class="en-chip on" data-u="all">全部<small>' + enAllSents().length + '</small></button>';
+    EN_DATA.units.forEach(function(u){
+      if(!(u.sents || []).length) return;
+      h += '<button type="button" class="en-chip" data-u="' + u.id + '">' + enEsc(u.title) + '<small>' + u.sents.length + '</small></button>';
+    });
+    chipBox.innerHTML = h;
+    function paint(){
+      var out = '';
+      EN_DATA.units.forEach(function(u){
+        if(cur !== 'all' && u.id !== cur) return;
+        if(!(u.sents || []).length) return;
+        out += '<div class="en-ugroup"><div class="en-ug-t">' + enEsc(u.title) + '</div>';
+        u.sents.forEach(function(it){
+          out += '<div class="en-sent" data-en="' + enEsc(it[0]) + '">' +
+            '<div class="en-sent-en"><span>' + enEsc(it[0]) + '</span><span class="en-sent-spk">🔊</span></div>' +
+            '<div class="en-sent-zh">' + enEsc(it[1]) + '</div></div>';
+        });
+        out += '</div>';
+      });
+      var list = document.getElementById('enSList');
+      list.innerHTML = out || '<div class="en-note">这个单元还没有句子，换一个单元看看。</div>';
+      $all('.en-sent', list).forEach(function(el){
+        el.onclick = function(){ enSpeak(el.getAttribute('data-en')); };
+      });
+    }
+    $all('.en-chip', chipBox).forEach(function(b){
+      b.onclick = function(){
+        cur = b.getAttribute('data-u');
+        $all('.en-chip', chipBox).forEach(function(x){ x.classList.toggle('on', x === b); });
+        paint();
+      };
+    });
+    paint();
+  });
+}
+
+/* —— 字母表 —— */
+function openEnLetters(){
+  var L = EN_DATA.letters || [];
+  var h = '<div class="en-note">' + enEsc(EN_DATA.letterNote || '26 个英文字母') + ' · 点一下字母听读音，边听边写。</div><div class="en-letters">';
+  L.forEach(function(c){ h += '<button type="button" class="en-letter" data-c="' + c + '"><b>' + c + '</b><i>' + c.toLowerCase() + '</i></button>'; });
+  h += '</div>';
+  openOverlay('英文字母表', h, '', function(){
+    OV_LEAVE_HOOK = function(){ try{ enStop(); }catch(e){} };
+    $all('.en-letter').forEach(function(b){ b.onclick = function(){ enSpeak(b.getAttribute('data-c')); }; });
+  });
+}
+
+/* —— 名词复数规则 —— */
+function openEnPlural(){
+  var ps = EN_DATA.plurals || [];
+  var h = '<div class="en-note">名词单数 → 复数 变化规则速查</div>';
+  ps.forEach(function(r){
+    h += '<div class="en-pcard"><div class="en-prule">' + enEsc(r.r) + '</div>' +
+         '<div class="en-pchg">' + enEsc(r.c) + '</div>' +
+         '<div class="en-pex">' + enEsc(r.e) + '</div></div>';
+  });
+  openOverlay('名词单数变复数', h, '', function(){});
+}
+
+
 function renderScience(){
   var root = document.getElementById('screen-science');
   if(!root) return;
