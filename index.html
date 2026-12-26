@@ -666,15 +666,26 @@ img,svg{display:block}
 .en-spk{margin-top:16px;display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:999px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand-ink);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
 .en-spk:active{transform:scale(.96)}
 .en-hint{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.55}
-.en-ans{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
-.en-ans-zh{font-size:27px;font-weight:800;color:var(--brand-ink);line-height:1.3}
-.en-ans-en{font-size:30px;font-weight:800;color:var(--ink);line-height:1.3;word-break:break-word}
-.en-ans-sub{font-size:14px;color:var(--muted);margin-top:5px;font-weight:600}
+/* 答题区：空白框（一框一字/一字母，块占多格时 flex-grow 同比例变宽） */
+.en-blanks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:18px 0 4px;min-height:54px}
+.en-slot{flex:0 0 46px;height:54px;padding:0 4px;border-radius:12px;border:2px dashed var(--line);background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;line-height:1;color:var(--ink);font-family:inherit;cursor:default;box-sizing:border-box}
+.en-slot.on{border-style:solid;border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink);cursor:pointer}
+.en-slot.on.ok{border-color:var(--success);background:var(--success-soft);color:var(--success);cursor:default}
+.en-slot.on.bad{border-color:var(--danger);background:var(--danger-soft);color:var(--danger);cursor:default}
+.en-sep{flex:none;font-size:22px;font-weight:800;color:var(--muted);line-height:54px;padding:0 2px}
+.en-gap{flex:none;width:18px}
+.en-pool{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 6px}
+.en-opt-ch{min-width:58px;height:56px;padding:0 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:24px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:var(--shadow-sm);box-sizing:border-box}
+.en-opt-ch:active{transform:scale(.94)}
+.en-opt-ch:disabled{background:var(--surface2);color:var(--faint);box-shadow:none;cursor:default;border-color:var(--line2)}
+.en-opt-ch.shake{animation:enShake .3s linear}
+@keyframes enShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.en-res{margin-top:12px;text-align:center;font-size:16px;font-weight:800;line-height:1.45}
+.en-res.ok{color:var(--success)}
+.en-res.bad{color:var(--danger)}
+.en-res b{font-size:19px}
+.en-res small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}
 .en-bigbtn{padding:15px 18px;font-size:16px}
-.en-judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.en-jok,.en-jbad{padding:15px 10px;border-radius:14px;border:none;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
-.en-jok{background:var(--success);color:#fff}
-.en-jbad{background:var(--danger);color:#fff}
 .en-done{text-align:center;padding:8px 0 4px}
 .en-done-ico{font-size:44px;line-height:1.2}
 .en-done-t{font-size:20px;font-weight:800;margin-top:6px}
@@ -8850,8 +8861,128 @@ function renderEnglish(){
   $all('.mod', s).forEach(function(c){ c.onclick = mods[+c.dataset.ei].fn; });
 }
 
-/* —— 单词默写 —— */
-var EN_S = { unit:'all', mode:'e2c', shuffle:true, auto:true, items:[], idx:0, right:0, wrong:[] };
+/* —— 单词默写（选择填空：中文选汉字 / 英文按读音选字母块） —— */
+var EN_S = { unit:'all', mode:'e2c', shuffle:true, auto:true, items:[], idx:0, right:0, wrong:[], q:null, tmr:null };
+
+/* 英文按「读音块」切词：辅音组合 / 双写 / 元音组合 / r 控制元音 各作一块
+   约束：切出来的块按顺序拼回去必须等于原词；块长度即占几个字母框（sh 占 2 格） */
+var EN_TRIPLE = { igh:1, tch:1, dge:1, air:1, ear:1, ire:1, ore:1, ure:1 };
+var EN_PAIR_C = { qu:1, ch:1, sh:1, th:1, ph:1, wh:1, ck:1, gh:1 };
+var EN_DOUBLE = { bb:1, cc:1, dd:1, ff:1, gg:1, ll:1, mm:1, nn:1, pp:1, rr:1, ss:1, tt:1, zz:1 };
+var EN_TEAM   = { ai:1, ay:1, au:1, aw:1, ea:1, ee:1, ei:1, eu:1, ew:1, ie:1, oa:1, oe:1, oi:1, oo:1, ou:1, ow:1, oy:1, ue:1, ui:1 };
+var EN_RCOL   = { ar:1, er:1, ir:1, or:1, ur:1 };
+
+function enSplitWord(w){
+  var s = String(w || '').toLowerCase(), out = [], i = 0, n = s.length;
+  while(i < n){
+    var rest = s.slice(i), t = '', c2;
+    /* 词尾 -le / -les（前一个是辅音）：apple / candle / noodles */
+    if((rest === 'le' || rest === 'les') && i > 0 && !/[aeiou]/.test(s.charAt(i - 1))) t = 'le';
+    if(!t && i + 3 <= n && EN_TRIPLE[s.substr(i, 3)]) t = s.substr(i, 3);
+    if(!t && i + 2 <= n){
+      c2 = s.substr(i, 2);
+      if(EN_DOUBLE[c2] || EN_PAIR_C[c2] || EN_TEAM[c2]) t = c2;
+      else if(EN_RCOL[c2] && s.charAt(i + 2) !== 'r') t = c2;   /* 后不接 r，避免 carrot→ar、squirrel→ir */
+    }
+    if(!t) t = s.charAt(i);
+    out.push(t);
+    i += t.length;
+  }
+  return out;
+}
+
+/* 英文答案 → 变体 → 单词 → 字母块（"mouse / mice" 两个变体、"fly a kite" 三个词） */
+function enSplitWords(w){
+  return String(w || '').toLowerCase().split(/\s+/).filter(Boolean).map(enSplitWord);
+}
+function enSplitAnswer(en){
+  return String(en || '').split(/\s*\/\s*/).map(enSplitWords);
+}
+
+function enIsCjk(c){ return /[\u3400-\u9fff]/.test(c); }
+/* 中文答案拆成「正体 + 括注」：老鼠（单数 / 复数）→ 老鼠 + （单数 / 复数），括注只在答完/答错时展示 */
+function enZhCore(zh){
+  var s = String(zh == null ? '' : zh).trim(), k = s.indexOf('（');
+  return (k >= 0 ? s.slice(0, k) : s).trim();
+}
+function enZhNote(zh){
+  var s = String(zh == null ? '' : zh).trim(), k = s.indexOf('（');
+  return k >= 0 ? s.slice(k) : '';
+}
+
+var _enChunkPool = null;
+function enAllChunks(){
+  if(_enChunkPool) return _enChunkPool;
+  var seen = {}, out = [];
+  enAllWords('all').forEach(function(it){
+    enSplitAnswer(it.en).forEach(function(v){
+      v.forEach(function(w){ w.forEach(function(c){ if(!seen[c]){ seen[c] = 1; out.push(c); } }); });
+    });
+  });
+  _enChunkPool = out;
+  return out;
+}
+var _enZhPool = null;
+function enAllZhChars(){
+  if(_enZhPool) return _enZhPool;
+  var seen = {}, out = [];
+  enAllWords('all').forEach(function(it){
+    enZhCore(it.zh).split('').forEach(function(c){ if(enIsCjk(c) && !seen[c]){ seen[c] = 1; out.push(c); } });
+  });
+  _enZhPool = out;
+  return out;
+}
+
+/* 组装一道题：tokens（空格/分隔符+字母框）、letters（每格应有字符）、groups（同一词/同一字的格子，块不能跨组）、options（选项） */
+function enBuildQ(it){
+  var e2c = EN_S.mode !== 'c2e';
+  var q = { e2c:e2c, prompt:e2c ? it.en : it.zh, tokens:[], letters:[], groups:[], groupOf:[], chunks:[], fill:[], state:'', done:false };
+  if(e2c){
+    enZhCore(it.zh).split('').forEach(function(c){
+      if(enIsCjk(c)){
+        var si = q.letters.length;
+        q.tokens.push({ k:'b', i:si });
+        q.letters.push(c);
+        q.groups.push([si]);
+        q.groupOf.push(q.groups.length - 1);
+        q.chunks.push(c);
+      } else if(c.trim()){
+        q.tokens.push({ k:'p', s:c });
+      }
+    });
+  } else {
+    enSplitAnswer(it.en).forEach(function(v, vi){
+      if(vi) q.tokens.push({ k:'p', s:'/' });
+      v.forEach(function(word, wi){
+        if(wi) q.tokens.push({ k:'p', s:' ' });
+        var g = [], gi = q.groups.length;
+        word.forEach(function(ch){
+          q.chunks.push(ch);
+          for(var j = 0; j < ch.length; j++){
+            q.tokens.push({ k:'b', i:q.letters.length });
+            q.letters.push(ch.charAt(j));
+            g.push(q.letters.length - 1);
+          }
+        });
+        q.groups.push(g);
+        g.forEach(function(idx){ q.groupOf[idx] = gi; });
+      });
+    });
+  }
+  q.fill = q.letters.map(function(){ return null; });
+  /* 选项 = 正确项（去重）+ 3~6 个干扰项，总数控制在 5~10 */
+  var uniq = [], seen = {};
+  q.chunks.forEach(function(c){ if(!seen[c]){ seen[c] = 1; uniq.push(c); } });
+  var pool = e2c ? enAllZhChars() : enAllChunks();
+  var cand = pool.filter(function(c){ return !seen[c]; });
+  var total = uniq.length + 3 + Math.floor(Math.random() * 4);   /* 正确项 + 3~6 个干扰项，再夹到 5~10 */
+  if(total < 5) total = 5;
+  if(total > 10) total = 10;
+  if(total < uniq.length) total = uniq.length;
+  var pick = shuffle(cand).slice(0, Math.max(0, total - uniq.length));
+  q.options = shuffle(uniq.concat(pick));
+  return q;
+}
 
 function openEnDict(){
   openOverlay('英语单词默写', '<div id="enRoot"></div>', '', function(){
@@ -8862,6 +8993,7 @@ function openEnDict(){
 
 function enRenderSetup(){
   var root = document.getElementById('enRoot'); if(!root) return;
+  enStop();
   var html = '<div class="en-lab">选择单元</div><div class="en-chips" id="enUnitChips">'+
     '<button type="button" class="en-chip" data-u="all">全部<small>'+enAllWords('all').length+'</small></button>';
   EN_DATA.units.forEach(function(u){
@@ -8869,13 +9001,13 @@ function enRenderSetup(){
   });
   html += '</div>';
   html += '<div class="en-lab">默写方向</div><div class="en-seg" id="enModeSeg">'+
-    '<button type="button" data-m="e2c">英 → 中<small>看英文 · 写中文</small></button>'+
-    '<button type="button" data-m="c2e">中 → 英<small>看中文 · 写英文</small></button></div>';
+    '<button type="button" data-m="e2c">英 → 中<small>看英文 · 选汉字</small></button>'+
+    '<button type="button" data-m="c2e">中 → 英<small>看中文 · 拼字母</small></button></div>';
   html += '<div class="en-opts">'+
     '<button type="button" class="en-opt" id="enOptShuf">乱序出题</button>'+
     '<button type="button" class="en-opt" id="enOptAuto">自动朗读</button></div>';
   html += '<button type="button" class="btn btn-primary btn-block en-bigbtn" id="enStartBtn">开始默写</button>';
-  html += '<div class="en-tip">在纸上写答案 → 点「显示答案」自己核对 → 选「答对了 / 没答对」。<br>中→英 时点 🔊 听发音（听写）；英→中 时点 🔊 跟着读。</div>';
+  html += '<div class="en-tip">看题 → 点下方选项把空格按顺序填满（中文按字数、英文按字母数，一个选项可能占两格如 sh）。<br>填满自动判对错，点已填的格子可以撤销。</div>';
   root.innerHTML = html;
   function sync(){
     $all('#enUnitChips .en-chip', root).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-u') === EN_S.unit); });
@@ -8903,6 +9035,7 @@ function enStartRound(unitId, mode, pool){
   if(pool && pool.length){ list = pool.slice(); }
   else { list = enAllWords(unitId); if(EN_S.shuffle) list = shuffle(list); }
   if(!list.length) return;
+  if(EN_S.tmr){ clearTimeout(EN_S.tmr); EN_S.tmr = null; }
   EN_S.items = list; EN_S.idx = 0; EN_S.right = 0; EN_S.wrong = [];
   EN_S.mode = mode; EN_S.unit = unitId;
   enRenderQ();
@@ -8912,7 +9045,9 @@ function enRenderQ(){
   var root = document.getElementById('enRoot'); if(!root) return;
   var it = EN_S.items[EN_S.idx];
   if(!it){ enRenderDone(); return; }
-  var e2c = EN_S.mode !== 'c2e';
+  enStop();
+  var q = EN_S.q = enBuildQ(it);
+  var e2c = q.e2c;
   var n = EN_S.items.length, k = EN_S.idx + 1;
   var pct = Math.round((k - 1) / n * 100);
   root.innerHTML =
@@ -8921,58 +9056,133 @@ function enRenderQ(){
     '<div class="en-bar"><i style="width:' + pct + '%"></i></div>'+
     '<div class="en-card">'+
       '<div class="en-tag">' + enEsc(it.unit) + ' · ' + (e2c ? '英 → 中' : '中 → 英') + '</div>'+
-      '<div class="en-big' + (e2c ? '' : ' zh') + '" id="enPrompt">' + enEsc(e2c ? it.en : it.zh) + '</div>'+
+      '<div class="en-big' + (e2c ? '' : ' zh') + '" id="enPrompt">' + enEsc(q.prompt) + '</div>'+
       '<button type="button" class="en-spk" id="enPlayBtn">🔊 ' + (e2c ? '读单词' : '听单词') + '</button>'+
-      '<div class="en-hint">' + (e2c ? '在纸上写出它的中文意思，再点下面按钮核对' : '听发音，在纸上拼写出英文单词，再核对') + '</div>'+
-      '<div class="en-ans" id="enAns" style="display:none"></div>'+
+      '<div class="en-blanks" id="enBlanks"></div>'+
+      '<div class="en-hint">' + (e2c ? '点下面的汉字，把空格按顺序填满' : '按读音点下面的字母组合，把空格按顺序填满') + '</div>'+
+      '<div id="enRes"></div>'+
     '</div>'+
+    '<div class="en-pool" id="enPool"></div>'+
     '<div id="enActs"></div>';
   document.getElementById('enPlayBtn').onclick = function(){ enSpeak(it.en); };
-  enPaintActs();
+  enRenderBlanks();
+  var pool = document.getElementById('enPool');
+  pool.innerHTML = q.options.map(function(c, i){
+    return '<button type="button" class="en-opt-ch" data-o="' + i + '">' + enEsc(c) + '</button>';
+  }).join('');
+  $all('.en-opt-ch', pool).forEach(function(b){
+    b.onclick = function(){ enTapOption(q.options[+b.getAttribute('data-o')], b); };
+  });
   if(EN_S.auto) enSpeak(it.en);
 }
 
-function enPaintActs(){
-  var box = document.getElementById('enActs'); if(!box) return;
-  if(!EN_S.revealed){
-    box.innerHTML = '<button type="button" class="btn btn-primary btn-block en-bigbtn" id="enRevealBtn">显示答案</button>';
-    document.getElementById('enRevealBtn').onclick = enReveal;
+function enRenderBlanks(){
+  var q = EN_S.q, el = document.getElementById('enBlanks'); if(!el || !q) return;
+  var h = '';
+  q.tokens.forEach(function(t){
+    if(t.k === 'p'){
+      h += (t.s === ' ') ? '<span class="en-gap"></span>' : '<span class="en-sep">' + enEsc(t.s) + '</span>';
+      return;
+    }
+    var f = q.fill[t.i];
+    if(f){
+      if(f.i !== 0) return;          /* 长块覆盖的后续格不重复画 */
+      h += '<button type="button" class="en-slot on' + (q.state ? ' ' + q.state : '') + '" data-b="' + t.i + '" style="flex:0 0 ' + (46 * f.len) + 'px">' + enEsc(f.ch) + '</button>';
+    } else {
+      h += '<button type="button" class="en-slot" data-b="' + t.i + '"></button>';
+    }
+  });
+  el.innerHTML = h;
+  $all('.en-slot.on', el).forEach(function(b){
+    b.onclick = function(){ if(!q.done) enUnplace(+b.getAttribute('data-b')); };
+  });
+}
+
+function enShake(btn){
+  if(!btn) return;
+  btn.classList.remove('shake');
+  try{ void btn.offsetWidth; }catch(e){}
+  btn.classList.add('shake');
+  setTimeout(function(){ try{ btn.classList.remove('shake'); }catch(e){} }, 340);
+}
+
+/* 落子：把块填到最靠前的空格；整块必须落在同一个词（或同一个字）里，放不下返回 false（不碰 DOM，便于单测） */
+function enPlace(q, ch){
+  var first = -1, i;
+  for(i = 0; i < q.fill.length; i++){ if(!q.fill[i]){ first = i; break; } }
+  if(first < 0) return false;
+  var g = q.groups[q.groupOf[first]], pos = g.indexOf(first), L = ch.length;
+  if(pos < 0 || pos + L > g.length) return false;
+  for(i = 0; i < L; i++){ if(q.fill[g[pos + i]]) return false; }
+  for(i = 0; i < L; i++) q.fill[g[pos + i]] = { ch:ch, i:i, len:L };
+  return true;
+}
+
+/* 点一个选项：落子 → 重画空格 → 填满就判分；放不下抖一下 */
+function enTapOption(ch, btn){
+  var q = EN_S.q; if(!q || q.done) return;
+  if(!enPlace(q, ch)){ enShake(btn); return; }
+  enRenderBlanks();
+  for(var i = 0; i < q.fill.length; i++){ if(!q.fill[i]) return; }
+  enCheck();
+}
+
+function enUnplace(start){
+  var q = EN_S.q; if(!q || q.done) return;
+  var f = q.fill[start]; if(!f) return;
+  var s0 = start - f.i;
+  for(var j = 0; j < f.len; j++) q.fill[s0 + j] = null;
+  enRenderBlanks();
+}
+
+function enPaintScore(){
+  var el = document.querySelector('.en-score'); if(!el) return;
+  el.innerHTML = '<b class="ok">✓ ' + EN_S.right + '</b><b class="bad">✗ ' + (EN_S.idx + 1 - EN_S.right) + '</b>';
+}
+
+function enCheck(){
+  var q = EN_S.q, it = EN_S.items[EN_S.idx];
+  if(!q || q.done || !it) return;
+  q.done = true;
+  var got = '', i;
+  for(i = 0; i < q.fill.length; i++){ if(q.fill[i] && q.fill[i].i === 0) got += q.fill[i].ch; }
+  var ok = got === q.letters.join('');
+  q.state = ok ? 'ok' : 'bad';
+  enRenderBlanks();
+  $all('#enPool .en-opt-ch').forEach(function(b){ b.disabled = true; });
+  var res = document.getElementById('enRes');
+  if(ok){
+    EN_S.right++; enMark(it.en, true);
+    if(res) res.innerHTML = '<div class="en-res ok">✓ 答对了！</div>';
+    enPaintScore();
+    EN_S.tmr = setTimeout(function(){ EN_S.tmr = null; enNext(); }, 780);
   } else {
-    box.innerHTML = '<div class="en-judge">'+
-      '<button type="button" class="en-jok" id="enOkBtn">✓ 我答对了</button>'+
-      '<button type="button" class="en-jbad" id="enBadBtn">✗ 没答对</button></div>';
-    document.getElementById('enOkBtn').onclick = function(){ enJudge(true); };
-    document.getElementById('enBadBtn').onclick = function(){ enJudge(false); };
+    EN_S.wrong.push(it); enMark(it.en, false);
+    enPaintScore();
+    var ans = q.e2c
+      ? '<b>' + enEsc(enZhCore(it.zh)) + '</b>' + (enZhNote(it.zh) ? '<small>' + enEsc(enZhNote(it.zh)) + '</small>' : '')
+      : '<b>' + enEsc(it.en) + '</b><small>按读音：' + enEsc(q.chunks.join(' · ')) + '</small>';
+    if(res) res.innerHTML = '<div class="en-res bad">✗ 正确答案：' + ans + '</div>';
+    var acts = document.getElementById('enActs');
+    if(acts){
+      acts.innerHTML = '<button type="button" class="btn btn-primary btn-block en-bigbtn" id="enNextBtn">下一题</button>';
+      document.getElementById('enNextBtn').onclick = function(){ enNext(); };
+    }
+    enSpeak(it.en);
   }
 }
 
-function enReveal(){
-  var it = EN_S.items[EN_S.idx]; if(!it) return;
-  EN_S.revealed = true;
-  var ans = document.getElementById('enAns');
-  if(ans){
-    var e2c = EN_S.mode !== 'c2e';
-    ans.innerHTML = e2c
-      ? '<div class="en-ans-zh">' + enEsc(it.zh) + '</div><div class="en-ans-sub">' + enEsc(it.en) + '</div>'
-      : '<div class="en-ans-en">' + enEsc(it.en) + '</div><div class="en-ans-sub">' + enEsc(it.zh) + '</div>';
-    ans.style.display = 'block';
-  }
-  enPaintActs();
-  enSpeak(it.en);
-}
-
-function enJudge(ok){
-  var it = EN_S.items[EN_S.idx]; if(!it) return;
-  if(ok){ EN_S.right++; enMark(it.en, true); }
-  else { EN_S.wrong.push(it); enMark(it.en, false); }
+function enNext(){
+  if(EN_S.tmr){ clearTimeout(EN_S.tmr); EN_S.tmr = null; }
   EN_S.idx++;
-  EN_S.revealed = false;
+  if(EN_S.idx >= EN_S.items.length){ enRenderDone(); return; }
   enRenderQ();
 }
 
 function enRenderDone(){
   var root = document.getElementById('enRoot'); if(!root) return;
   enStop();
+  if(EN_S.tmr){ clearTimeout(EN_S.tmr); EN_S.tmr = null; }
   try{ bumpAct('en'); }catch(e){}
   var n = EN_S.items.length, right = EN_S.right;
   var acc = n ? Math.round(right / n * 100) : 0;
