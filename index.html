@@ -9283,13 +9283,13 @@ function enSfxNote(cfg){
     o.start(t0); o.stop(t0 + cfg.dur + 0.05);
   }catch(e){}
 }
-function enPlayDing(){   /* 叮咚（答对）：高→低两音 */
-  enSfxNote({ f:1318.5, dur:0.14, v:0.34 });
-  enSfxNote({ f:987.8, dur:0.3, v:0.3, at:0.13 });
+function enPlayDing(){   /* 叮咚（答对）：高→低两音（音量加大） */
+  enSfxNote({ f:1318.5, dur:0.14, v:0.72 });
+  enSfxNote({ f:987.8, dur:0.3, v:0.64, at:0.13 });
 }
-function enPlayAoh(){    /* 啊哦（答错）：下滑两音 */
-  enSfxNote({ f:420, f2:335, dur:0.2, v:0.32, type:'triangle' });
-  enSfxNote({ f:335, f2:255, dur:0.3, v:0.3, at:0.18, type:'triangle' });
+function enPlayAoh(){    /* 啊哦（答错）：下滑两音（音量加大） */
+  enSfxNote({ f:420, f2:335, dur:0.2, v:0.72, type:'triangle' });
+  enSfxNote({ f:335, f2:255, dur:0.3, v:0.64, at:0.18, type:'triangle' });
 }
 
 function enFeedback(it, ok, e2c, done){
@@ -9312,7 +9312,7 @@ function enFeedback(it, ok, e2c, done){
     if(p.zh) speak(p.s, { onend:nxt });
     else enSpeak(p.s, { onend:nxt });
   }
-  setTimeout(function(){ if(tok === _enFbTok) step(); }, 180);   /* 先让音效响起，再播报答案 */
+  setTimeout(function(){ if(tok === _enFbTok) step(); }, ok ? 520 : 580);   /* 音效（叮咚~0.48s / 啊哦~0.53s）完整播完后再读结果 */
 }
 
 function enCheck(){
