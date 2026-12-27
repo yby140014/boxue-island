@@ -9258,13 +9258,23 @@ function enPaintScore(){
    _enFbTok 令牌作废队列：切题 / 离开弹层 / 点 🔊 都会让还没读完的反馈立即停下 */
 
 /* 简易卡通音效（Web Audio 离线合成，不依赖网络） */
-var _enSfxCtx = null;
+var _enSfxCtx = null, _enSfxBus = null;
 function enSfxCtx(){
   try{
     var C = window.AudioContext || window.webkitAudioContext;
     if(!C) return null;
-    if(!_enSfxCtx) _enSfxCtx = new C();
+    if(!_enSfxCtx){ _enSfxCtx = new C(); _enSfxBus = _enSfxCtx.destination; }
     if(_enSfxCtx.state === 'suspended') _enSfxCtx.resume();
+    if(_enSfxBus === _enSfxCtx.destination){
+      /* 增益 1.3 会超满幅 → 加压缩器兜底：输出更响、更干净，不破音 */
+      try{
+        var comp = _enSfxCtx.createDynamicsCompressor();
+        comp.threshold.value = -1; comp.knee.value = 0; comp.ratio.value = 20;
+        comp.attack.value = 0.002; comp.release.value = 0.1;
+        comp.connect(_enSfxCtx.destination);
+        _enSfxBus = comp;
+      }catch(e){ _enSfxBus = _enSfxCtx.destination; }
+    }
     return _enSfxCtx;
   }catch(e){ return null; }
 }
@@ -9279,17 +9289,17 @@ function enSfxNote(cfg){
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.linearRampToValueAtTime(cfg.v || 0.3, t0 + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + cfg.dur);
-    o.connect(g); g.connect(ctx.destination);
+    o.connect(g); g.connect(_enSfxBus || ctx.destination);
     o.start(t0); o.stop(t0 + cfg.dur + 0.05);
   }catch(e){}
 }
-function enPlayDing(){   /* 叮咚（答对）：高→低两音（音量加大） */
-  enSfxNote({ f:1318.5, dur:0.14, v:0.72 });
-  enSfxNote({ f:987.8, dur:0.3, v:0.64, at:0.13 });
+function enPlayDing(){   /* 叮咚（答对）：高→低两音（音量加大到 1.3） */
+  enSfxNote({ f:1318.5, dur:0.14, v:1.3 });
+  enSfxNote({ f:987.8, dur:0.3, v:1.15, at:0.13 });
 }
-function enPlayAoh(){    /* 啊哦（答错）：下滑两音（音量加大） */
-  enSfxNote({ f:420, f2:335, dur:0.2, v:0.72, type:'triangle' });
-  enSfxNote({ f:335, f2:255, dur:0.3, v:0.64, at:0.18, type:'triangle' });
+function enPlayAoh(){    /* 啊哦（答错）：下滑两音（音量加大到 1.3） */
+  enSfxNote({ f:420, f2:335, dur:0.2, v:1.3, type:'triangle' });
+  enSfxNote({ f:335, f2:255, dur:0.3, v:1.15, at:0.18, type:'triangle' });
 }
 
 function enFeedback(it, ok, e2c, done){
